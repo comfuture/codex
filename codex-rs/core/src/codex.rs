@@ -1445,10 +1445,8 @@ impl Session {
 
     pub(crate) async fn set_total_tokens_full(&self, turn_context: &TurnContext) {
         let context_window = turn_context.client.get_model_context_window();
-        {
-            let mut state = self.state.lock().await;
-            state.set_token_usage_full(context_window);
-        }
+        let mut state = self.state.lock().await;
+        state.set_token_usage_full(context_window);
         self.send_token_count_event(turn_context).await;
     }
 
